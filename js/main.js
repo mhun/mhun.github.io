@@ -1,6 +1,15 @@
 /* MHUN — native interactions, preserving the original CSS. */
 (() => {
   'use strict';
+  // Decode public contact details only in the browser (basic anti-scraping).
+  document.querySelectorAll('a[data-contact]').forEach(link => {
+    const value = (link.dataset.contact.match(/../g) || []).map(hex => String.fromCharCode(parseInt(hex, 16))).join('');
+    const isPhone = link.dataset.kind === 'tel';
+    link.href = (isPhone ? 'tel:' : 'mailto:') + value;
+    if (link.hasAttribute('data-contact-label')) {
+      link.textContent = isPhone ? value.replace(/(\d{2})(?=\d)/g, '$1 ') : value;
+    }
+  });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...document.querySelectorAll('#main > .section')];
   const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
