@@ -1,11 +1,26 @@
 /* MHUN — native interactions, preserving the original CSS. */
 (() => {
   'use strict';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = [...document.querySelectorAll('#main > .section')];
+  const navLinks = [...document.querySelectorAll('#nav a[href^="#"]')];
+  const syncSections = (focus = false) => {
+    const active = sections.find(section => '#' + section.id === location.hash) || sections[0];
+    if (!active) return;
+    sections.forEach(section => { section.inert = section !== active; });
+    navLinks.forEach(link => {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (focus) active.focus({preventScroll: true});
+  };
+  syncSections();
+  window.addEventListener('hashchange', () => syncSections(true));
   const blob = document.querySelector('.intro .blob');
   const intro = blob?.closest('.intro');
   if (blob && intro) {
     const move = (event) => {
-      if (!intro.getClientRects().length) return;
+      if (intro.inert || reducedMotion.matches || !intro.getClientRects().length) return;
       const rect = intro.getBoundingClientRect();
       blob.style.left = (event.clientX - rect.left - blob.offsetWidth / 2) + 'px';
       blob.style.top = (event.clientY - rect.top - blob.offsetHeight / 2) + 'px';
@@ -17,9 +32,15 @@
       blob.style.removeProperty('top');
     });
   }
+  const themeToggle = document.querySelector('.theme-toggle');
+  const toggleTheme = () => {
+    const inverted = document.body.classList.toggle('color');
+    themeToggle?.setAttribute('aria-pressed', String(inverted));
+  };
+  themeToggle?.addEventListener('click', toggleTheme);
   document.querySelector('.contact')?.addEventListener('click', (event) => {
     if (!event.target.closest('a, button, input, select, textarea')) {
-      document.body.classList.toggle('color');
+      toggleTheme();
     }
   });
   document.querySelectorAll('[data-tilt]').forEach((card) => {
@@ -30,12 +51,12 @@
       timer = setTimeout(() => { card.style.transition = ''; }, 400);
     };
     card.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
       card.style.willChange = 'transform';
       transition();
     });
     card.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
       point = { x: event.clientX, y: event.clientY };
       if (frame) return;
       frame = requestAnimationFrame(() => {
