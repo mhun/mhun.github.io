@@ -43,7 +43,9 @@
     };
     document.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerdown', move, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => {
+    document.documentElement.addEventListener('pointerleave', (event) => {
+      // Touch ends with pointerleave; retain the last revealed position.
+      if (event.pointerType === 'touch') return;
       cancelAnimationFrame(blobFrame);
       blobFrame = 0;
       blob.style.removeProperty('left');
