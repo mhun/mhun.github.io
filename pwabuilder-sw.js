@@ -1,5 +1,5 @@
 /* MHUN — minimal offline support. Keep the legacy worker URL for upgrades. */
-const CACHE = 'mhun-shell-v4';
+const CACHE = 'mhun-shell-v5';
 const SHELL = ['/','/offline.html','/main.css','/css/normalize-min.css','/css/animations.css','/js/main.js'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, {cache:'reload'})))));
