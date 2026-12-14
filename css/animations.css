@@ -1,0 +1,8 @@
+/* Fade-in subset of Animate.css, original timing preserved. */
+@-webkit-keyframes fadeIn{0%{opacity:0}to{opacity:1}}
+@keyframes fadeIn{0%{opacity:0}to{opacity:1}}
+.fadeIn{-webkit-animation-name:fadeIn;animation-name:fadeIn}
+.animated{-webkit-animation-duration:1s;-webkit-animation-fill-mode:both;animation-duration:1s;animation-fill-mode:both}
+.animated.delay-1s{-webkit-animation-delay:1s;animation-delay:1s}
+.animated.delay-2s{-webkit-animation-delay:2s;animation-delay:2s}
+@media (prefers-reduced-motion), (print){.animated{-webkit-animation:unset !important;-webkit-transition:none !important;animation:unset !important;transition:none !important}}

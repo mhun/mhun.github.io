@@ -184,7 +184,6 @@ img {
     width: 100vw;
     z-index: 1;
     top: 0;
-    overflow: hidden;
 }
 
 .animated {
@@ -226,9 +225,8 @@ img {
 }
 
 .section.intro .blob {
-    -webkit-animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both, shade 10s ease-in-out infinite both;
-    animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both, shade 10s ease-in-out infinite both;
-    /* background-image: linear-gradient(64.5deg, rgba(245, 116, 185, 1) 14.7%, rgba(89, 97, 223, 1) 88.7%); */
+    -webkit-animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both;
+    animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both;
     background: var(--color-dark);
     background-size: 200% 200%;
     display: block;
@@ -342,26 +340,6 @@ img {
     }
 }
 
-@-webkit-keyframes shade {
-    0%,
-    100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-@keyframes shade {
-    0%,
-    100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
 .section.work {
     height: auto;
     overflow: auto;
@@ -393,8 +371,19 @@ img {
     align-content: center;
 }
 
-.section.work .grid .card .hero img {
+.section.work .grid .card .hero {
+    display: block;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
     border-radius: 30px 30px 0 0;
+}
+
+.section.work .grid .card .hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .section.work .grid .card picture.logo {
@@ -550,4 +539,68 @@ img {
     h3 {
         page-break-after: avoid;
     }
+}
+
+/* Respect system motion preferences without changing the default experience. */
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .blob {
+        -webkit-animation: none;
+        animation: none;
+        transition: none;
+    }
+    .contact .card[data-tilt] {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Experimental navigation: original invisible targets. */
+.section .pixel, .section .line { font-size: 0; }
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 3px var(--color-light);
+}
+.section.intro .content a:focus-visible { outline-color: var(--color-light); box-shadow: none; }
+#main:has(.section:not(.intro):target) .intro { visibility: hidden; }
+.theme-toggle {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.theme-toggle:focus {
+    position: static; width: auto; height: auto; padding: .4em;
+    clip-path: none; color: var(--color-dark); background: var(--color-light);
+}
+.section.work .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+@media screen and (min-width: 1280px) {
+    .section.work .grid { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
+}
+@media screen and (max-width: 480px) {
+    #header, #footer { padding: 1.25em; }
+    .button-container { padding: 1em 1.25em; }
+    .menu .navigation ul { gap: .75em; flex-wrap: wrap; }
+    .menu .navigation ul li a { font-size: 1.1rem; }
+    .section.work .grid { padding: 5em 1em; }
+    .section.work .grid .card .content { padding: 1.25rem; overflow-wrap: anywhere; }
+    .section.intro .content { padding: 0 1.5em; }
+    .contact .container { max-width: 100%; padding: 1.25em; overflow-wrap: anywhere; }
+}
+@supports (height: 100dvh) {
+    body, #main, .section:not(.work) { height: 100dvh; }
+}
+@media screen and (max-height: 500px) {
+    .section.hello, .section.contact { align-items: flex-start; overflow-y: auto; padding: 4em 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+}
+
+/* Keyboard-only readability, without adding a background to the content. */
+.section.intro .content:has(a:focus-visible) h1,
+.section.intro .content:has(a:focus-visible) p,
+.section.intro .content a:focus-visible { color: var(--color-dark); }
+.section.intro .content a:focus-visible { outline-color: var(--color-dark); }
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .content h1, .section.intro .content p, .section.intro .content a { color: var(--color-dark); }
+    .section.intro .blob { opacity: 0; }
 }
