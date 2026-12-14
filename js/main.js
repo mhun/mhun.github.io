@@ -28,15 +28,24 @@
   const blob = document.querySelector('.intro .blob');
   const intro = blob?.closest('.intro');
   if (blob && intro) {
+    let blobFrame = 0, blobPoint;
     const move = (event) => {
       if (intro.inert || reducedMotion.matches || !intro.getClientRects().length) return;
-      const rect = intro.getBoundingClientRect();
-      blob.style.left = (event.clientX - rect.left - blob.offsetWidth / 2) + 'px';
-      blob.style.top = (event.clientY - rect.top - blob.offsetHeight / 2) + 'px';
+      blobPoint = { x: event.clientX, y: event.clientY };
+      if (blobFrame) return;
+      blobFrame = requestAnimationFrame(() => {
+        blobFrame = 0;
+        if (intro.inert || reducedMotion.matches || !intro.getClientRects().length) return;
+        const rect = intro.getBoundingClientRect();
+        blob.style.left = (blobPoint.x - rect.left - blob.offsetWidth / 2) + 'px';
+        blob.style.top = (blobPoint.y - rect.top - blob.offsetHeight / 2) + 'px';
+      });
     };
     document.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerdown', move, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(blobFrame);
+      blobFrame = 0;
       blob.style.removeProperty('left');
       blob.style.removeProperty('top');
     });
@@ -82,6 +91,11 @@
       frame = 0;
       transition();
       card.style.transform = 'perspective(300px) rotateX(0deg) rotateY(0deg)';
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        card.style.transition = '';
+        card.style.removeProperty('will-change');
+      }, 400);
     };
     card.addEventListener('pointerleave', reset);
     card.addEventListener('pointercancel', reset);
