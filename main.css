@@ -550,10 +550,6 @@ a:focus-visible, button:focus-visible {
     outline-offset: 4px;
     box-shadow: 0 0 0 3px var(--color-light);
 }
-.menu .navigation ul li a:hover { color: var(--color-dark); text-decoration: underline; }
-.section.intro:focus-within .content { background: var(--color-dark); }
-.section.intro:focus:not(:focus-visible) .content { background: transparent; }
-.section.intro .content:focus-within { background: var(--color-dark); }
 .section.intro .content a:focus-visible { outline-color: var(--color-light); box-shadow: none; }
 #main:has(.section:not(.intro):target) .intro { visibility: hidden; }
 .theme-toggle {
@@ -586,5 +582,14 @@ a:focus-visible, button:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
     .section.intro .blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
-    .section.intro .content { background: var(--color-dark); }
+}
+
+/* Keyboard-only readability, without adding a background to the content. */
+.section.intro .content:has(a:focus-visible) h1,
+.section.intro .content:has(a:focus-visible) p,
+.section.intro .content a:focus-visible { color: var(--color-dark); }
+.section.intro .content a:focus-visible { outline-color: var(--color-dark); }
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .content h1, .section.intro .content p, .section.intro .content a { color: var(--color-dark); }
+    .section.intro .blob { opacity: 0; }
 }
