@@ -542,3 +542,54 @@ img {
         transition: none !important;
     }
 }
+
+/* Accessible targets, preserving the original one-pixel artwork. */
+.section .pixel, .section .line { font-size: 0; }
+.section .pixel::after, .section .line::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+}
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--color-dark);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 3px var(--color-light);
+}
+.menu .navigation ul li a:hover { color: var(--color-dark); text-decoration: underline; }
+.section.intro:focus-within .content { background: var(--color-dark); }
+.section.intro:focus:not(:focus-visible) .content { background: transparent; }
+.section.intro .content:focus-within { background: var(--color-dark); }
+.section.intro .content a:focus-visible { outline-color: var(--color-light); box-shadow: none; }
+#main:has(.section:not(.intro):target) .intro { visibility: hidden; }
+.theme-toggle {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.theme-toggle:focus {
+    position: static; width: auto; height: auto; padding: .4em;
+    clip-path: none; color: var(--color-dark); background: var(--color-light);
+}
+.section.work .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+@media screen and (min-width: 1280px) {
+    .section.work .grid { grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); }
+}
+@media screen and (max-width: 480px) {
+    #header, #footer { padding: 1.25em; }
+    .button-container { padding: 1em 1.25em; }
+    .menu .navigation ul { gap: .75em; flex-wrap: wrap; }
+    .menu .navigation ul li a { font-size: 1.1rem; }
+    .section.work .grid { padding: 5em 1em; }
+    .section.work .grid .card .content { padding: 1.25rem; overflow-wrap: anywhere; }
+    .section.intro .content { padding: 0 1.5em; }
+    .contact .container { max-width: 100%; padding: 1.25em; overflow-wrap: anywhere; }
+}
+@supports (height: 100dvh) {
+    body, #main, .section:not(.work) { height: 100dvh; }
+}
+@media screen and (max-height: 500px) {
+    .section.hello, .section.contact { align-items: flex-start; overflow-y: auto; padding: 4em 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .blob { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+    .section.intro .content { background: var(--color-dark); }
+}
