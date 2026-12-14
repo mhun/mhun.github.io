@@ -1,0 +1,35 @@
+# mhun
+
+> Mathieu Hervé — creative développeur & consultant IA. Freelance basé à Bergerac, France. Stratégie de communication, création et technologies créatives.
+
+## Expertise
+
+- Art Direction : stratégie de communication, identité visuelle, direction artistique, UI/UX design.
+- Digital Architecture : architecture technique, développement web, e-commerce, intégration API et solutions métiers.
+- Artificial Intelligence : conseil, formation, accompagnement, intégration et développement de solutions IA.
+
+## Technologies
+
+HTML, CSS, PHP, JavaScript, React, Next.js, Tailwind CSS, WordPress, WooCommerce, REST API, GitHub, CI/CD et intelligence artificielle.
+
+## Réalisations
+
+- Groupe Altémed : architecture technique et Tech Lead.
+- OBillet : conception et développement d'une plateforme de billetterie.
+- Paritel Web Agency : conseil technique, formation et intégration de l'IA.
+- Allianz Assurances : architecture web mutualisée.
+- Paritel : direction artistique et développement frontend.
+- RePairs Aidants : développement et accessibilité numérique.
+- Digimium : identité visuelle et développement web.
+- Casamex : architecture e-commerce.
+- Kalian : identité visuelle et e-commerce.
+- Fueve Swimwear : développement Shopify.
+- Miroiterie du Sud-Ouest : développement web.
+- David Dalidec : direction artistique et développement web.
+
+## Ressources
+
+- [Site officiel](https://mh1.fr/)
+- [Présentation](https://mh1.fr/#section1)
+- [Portfolio](https://mh1.fr/#section2)
+- [Contact](https://mh1.fr/#section3)
