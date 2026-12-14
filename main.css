@@ -184,7 +184,6 @@ img {
     width: 100vw;
     z-index: 1;
     top: 0;
-    overflow: hidden;
 }
 
 .animated {
@@ -226,9 +225,8 @@ img {
 }
 
 .section.intro .blob {
-    -webkit-animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both, shade 10s ease-in-out infinite both;
-    animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both, shade 10s ease-in-out infinite both;
-    /* background-image: linear-gradient(64.5deg, rgba(245, 116, 185, 1) 14.7%, rgba(89, 97, 223, 1) 88.7%); */
+    -webkit-animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both;
+    animation: transform 25s ease-in-out infinite both alternate, movement 5s ease-in-out infinite both;
     background: var(--color-dark);
     background-size: 200% 200%;
     display: block;
@@ -339,26 +337,6 @@ img {
     }
     50% {
         transform: translateY(5%) rotate(20deg);
-    }
-}
-
-@-webkit-keyframes shade {
-    0%,
-    100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-@keyframes shade {
-    0%,
-    100% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
     }
 }
 
@@ -549,5 +527,18 @@ img {
     h2,
     h3 {
         page-break-after: avoid;
+    }
+}
+
+/* Respect system motion preferences without changing the default experience. */
+@media (prefers-reduced-motion: reduce) {
+    .section.intro .blob {
+        -webkit-animation: none;
+        animation: none;
+        transition: none;
+    }
+    .contact .card[data-tilt] {
+        transform: none !important;
+        transition: none !important;
     }
 }
