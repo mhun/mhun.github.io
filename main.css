@@ -583,6 +583,7 @@ a:focus-visible, button:focus-visible {
     .section.work .grid { padding: 5em 1em; }
     .section.work .grid .card .content { padding: 1.25rem; overflow-wrap: anywhere; }
     .section.intro .content { padding: 0 1.5em; }
+    .section.intro .content p { font-size: clamp(.625rem, 3.2vw, .875rem); }
     .contact .container { max-width: 100%; padding: 1.25em; overflow-wrap: anywhere; }
 }
 @supports (height: 100dvh) {
